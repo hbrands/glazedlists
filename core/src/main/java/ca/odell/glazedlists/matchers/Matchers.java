@@ -292,7 +292,9 @@ public final class Matchers {
      * @param matchers the Collection of Matchers to combine with an "or" operator
      * @return a Matcher that combines the <code>matchers</code> via an "or" operator
      */
+    // the array goes to the @SafeVarargs constructor of OrMatcher, which only reads it
     @SafeVarargs
+    @SuppressWarnings("varargs")
     public static <E> Matcher<E> or(Matcher<? super E>... matchers) {
         return new OrMatcher<>(matchers);
     }
@@ -304,7 +306,9 @@ public final class Matchers {
      * @param matchers the Collection of Matchers to combine with an "and" operator
      * @return a Matcher that combines the <code>matchers</code> via an "and" operator
      */
+    // the array goes to the @SafeVarargs constructor of AndMatcher, which only reads it
     @SafeVarargs
+    @SuppressWarnings("varargs")
     public static <E> Matcher<E> and(Matcher<? super E>... matchers) {
         return new AndMatcher<>(matchers);
     }

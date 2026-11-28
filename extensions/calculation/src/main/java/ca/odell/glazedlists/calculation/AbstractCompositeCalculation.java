@@ -28,7 +28,9 @@ public abstract class AbstractCompositeCalculation<N extends Number> extends Abs
      *
      * @param inputs smaller Calculations to combine to produce this Calculation
      */
+    // the array is kept in a private field and only read, never exposed
     @SafeVarargs
+    @SuppressWarnings("varargs")
     protected AbstractCompositeCalculation(Calculation<? extends Number>... inputs) {
         super(null);
         this.inputs = inputs;

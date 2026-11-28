@@ -148,7 +148,7 @@ public final class SetMatcherEditor<E, O> extends AbstractMatcherEditor<E> {
         @Override
         public boolean matches(final E input) {
             boolean result = this.matchSet.contains(this.fn.evaluate(input));
-            return (mode == mode.BLACKLIST) ? !result : result;
+            return (mode == Mode.BLACKLIST) ? !result : result;
         }
     }
 }

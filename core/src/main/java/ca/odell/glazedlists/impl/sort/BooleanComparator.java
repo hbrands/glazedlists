@@ -32,4 +32,12 @@ import java.util.Comparator;
     public boolean equals(Object other) {
         return (other instanceof BooleanComparator);
     }
+
+    /**
+     * All BooleanComparators are equal, so they share one hash code.
+     */
+    @Override
+    public int hashCode() {
+        return BooleanComparator.class.hashCode();
+    }
 }

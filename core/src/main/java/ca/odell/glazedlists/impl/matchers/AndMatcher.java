@@ -13,7 +13,9 @@ public class AndMatcher<E> implements Matcher<E> {
     /** The Matchers being combined with an "and" operator. */
     private final Matcher<? super E>[] matchers;
 
+    // the array is kept in a private field and only read, never exposed
     @SafeVarargs
+    @SuppressWarnings("varargs")
     public AndMatcher(Matcher<? super E>... matchers) {
         this.matchers = matchers;
     }

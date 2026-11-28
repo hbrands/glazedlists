@@ -44,4 +44,12 @@ public final class ComparableComparator implements Comparator<Comparable> {
     public boolean equals(Object other) {
         return (other instanceof ComparableComparator);
     }
+
+    /**
+     * All ComparableComparators are equal, so they share one hash code.
+     */
+    @Override
+    public int hashCode() {
+        return ComparableComparator.class.hashCode();
+    }
 }

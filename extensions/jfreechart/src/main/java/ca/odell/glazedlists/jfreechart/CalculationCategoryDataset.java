@@ -82,7 +82,9 @@ public class CalculationCategoryDataset extends AbstractDataset implements Categ
      *
      * @param calculations the calculations of the dataset
      */
+    // the array is only read: Arrays.asList wraps it and addAll copies the elements
     @SafeVarargs
+    @SuppressWarnings("varargs")
     public CalculationCategoryDataset(Calculation<? extends Number>... calculations) {
         this();
         getCalculations().addAll(Arrays.asList(calculations));

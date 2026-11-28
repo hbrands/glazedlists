@@ -19,8 +19,8 @@ public class LockPerformance {
 
     private static final EventList<Integer> sharedList = new BasicEventList<>();
 
-    private static volatile int totalReadDelay = 0;
-    private static volatile int totalWriteDelay = 0;
+    private static volatile long totalReadDelay = 0;
+    private static volatile long totalWriteDelay = 0;
 
     private static int numReads = 200000;
     private static int numWrites = 200000;

@@ -19,4 +19,18 @@ public class BooleanComparatorTest {
         assertEquals(Boolean.FALSE, booleanList.get(1));
         assertEquals(Boolean.TRUE, booleanList.get(2));
     }
+
+    /**
+     * All BooleanComparators are equal, so they must have the same hash code.
+     */
+    @Test
+    public void testEqualsAndHashCode() {
+        final BooleanComparator comparator = new BooleanComparator();
+        final BooleanComparator other = new BooleanComparator();
+
+        assertEquals(comparator, other);
+        assertEquals(comparator.hashCode(), other.hashCode());
+        assertNotEquals(comparator, new ComparableComparator());
+        assertNotEquals(comparator, null);
+    }
 }
